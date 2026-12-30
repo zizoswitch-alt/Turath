@@ -1,0 +1,169 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تراث المغرب | Moroccan Heritage</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--g:#0d4a3a;--d:#072c23;--au:#c9a24b;--be:#f1e6d0;--tc:#a9502f;--bg:#fbf8f1;--c:#fff;--tx:#1d2b25}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:70px}body{font:16px/1.7 Tajawal,sans-serif;background:var(--bg);color:var(--tx)}
+h1,h2,h3{font-family:Amiri,serif;line-height:1.3}h2{font-size:2.2rem;color:var(--g);margin-bottom:20px}h3{font-size:1.35rem}
+nav{position:sticky;top:0;z-index:1000;background:var(--d);display:flex;gap:14px;padding:10px 4%;align-items:center;overflow-x:auto;white-space:nowrap}nav a{color:var(--be);text-decoration:none}nav a:hover{color:var(--au)}nav span{margin-inline-start:auto;display:flex;gap:4px}
+button,.btn,input,select,textarea{font:inherit;border-radius:6px;padding:8px 16px;border:1px solid var(--au)}button,.btn{cursor:pointer;background:transparent;color:inherit;text-decoration:none;transition:.2s}button:hover,.btn:hover,.on{background:var(--au);color:var(--d)}nav button{color:var(--be);padding:2px 9px}nav button.on{color:var(--d)}:focus-visible{outline:3px solid var(--tc)}
+input,select,textarea{background:var(--c);width:100%}
+header{min-height:86vh;display:grid;place-items:center;text-align:center;color:#fff;padding:60px 6%;position:relative;overflow:hidden;background:var(--d)}header .ph{position:absolute;inset:0;height:100%}header:after{content:"";position:absolute;inset:0;background:linear-gradient(#072c2399,#072c23dd)}header>div.in{position:relative;z-index:1;max-width:720px}h1{font-size:clamp(3rem,11vw,6.5rem);color:var(--au)}header .btn{display:inline-block;margin:8px}
+section{padding:64px 5%;max-width:1200px;margin:auto;border-bottom:8px solid transparent;border-image:repeating-linear-gradient(90deg,var(--au) 0 12px,var(--g) 12px 24px,var(--tc) 24px 30px,transparent 30px 40px) 8}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:20px}
+.card{background:var(--c);border:1px solid var(--be);border-radius:120px 120px 10px 10px;overflow:hidden;transition:.3s}.card:hover{transform:translateY(-5px);box-shadow:0 14px 28px #0d4a3a26}.card>div.b{padding:16px}.box{background:var(--c);border-inline-start:4px solid var(--au);padding:18px;border-radius:8px}
+.ph{width:100%;height:200px;background:var(--g) repeating-conic-gradient(#c9a24b33 0 22.5deg,transparent 0 45deg) 0 0/48px 48px;display:block;object-fit:cover}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.bar input{max-width:340px}
+.tag{display:inline-block;background:var(--be);color:#4a3b14;border-radius:4px;padding:0 8px;font-size:.85rem}small a{color:var(--tc)}
+#map{height:420px;border-radius:12px;z-index:0}form{display:grid;gap:10px;max-width:560px;margin-top:30px}.err{color:#a1221a}
+blockquote{font:700 clamp(1.5rem,4vw,2.3rem)/1.7 Amiri,serif;text-align:center;background:var(--g);color:var(--be);padding:40px 6%;border-radius:120px 120px 12px 12px;margin-top:30px}
+footer{background:var(--d);color:var(--be);text-align:center;padding:28px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+header{min-height:92vh}header:after{background:linear-gradient(#072c2344,#072c23ee)}.card .ph{height:240px}h1{text-shadow:0 4px 24px #000a}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-auto-rows:220px;gap:10px}.gallery button{padding:0;border:0;position:relative;overflow:hidden;border-radius:90px 90px 8px 8px}.gallery .ph{height:100%;transition:transform .5s}.gallery button:hover .ph{transform:scale(1.08)}.gallery span{position:absolute;inset:auto 0 0;background:#072c23cc;color:#fff;padding:4px}
+.light{position:fixed;inset:0;z-index:2000;background:#000e;display:grid;place-content:center;gap:12px;justify-items:center;padding:20px}.light .ph{width:min(92vw,960px);height:75vh;object-fit:contain;background:none}.light button{color:#fff}
+.stage{height:290px;perspective:800px}.tower{position:relative;height:100%;left:50%;width:0;transform-style:preserve-3d}.face{position:absolute;border:2px solid #7d3a20;background:#c47a4f radial-gradient(ellipse at 50% 60%,#5a2a18 0 18%,transparent 19%) 0 0/100% 60px}
+</style></head><body><div id="root">Loading…</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const {useState:S,useEffect:E,useRef:R}=React,h=React.createElement,cache={};
+let L=0;
+const setL=v=>{L=v};
+const T=s=>{const a=s.split('|');return a[L]||a[0]};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+
+// [type, name, description, wikipedia article, UNESCO year]
+const items=[
+['m','صومعة حسان|Tour Hassan|Hassan Tower','مئذنة موحدية غير مكتملة من أواخر القرن 12.|Minaret almohade inachevé de la fin du XIIe siècle.|Unfinished Almohad minaret from the late 12th century.','Hassan_Tower',2012],
+['m','فاس البالي|Médina de Fès|Fez Medina','مدينة عتيقة حية تأسست بين القرنين 8 و9.|Ville ancienne vivante fondée aux VIIIe et IXe siècles.|A living old city founded in the 8th–9th centuries.','Fes_el_Bali',1981],
+['m','قصر آيت بن حدو|Ksar Aït Ben Haddou|Ksar of Ait Ben Haddou','عمارة طينية بجنوب المغرب.|Architecture en terre du sud marocain.|Earthen architecture of southern Morocco.','Aït_Benhaddou',1987],
+['m','وليلي|Volubilis|Volubilis','موقع أثري بآثار رومانية قرب مكناس.|Site archéologique aux vestiges romains près de Meknès.|Archaeological site with Roman remains near Meknes.','Volubilis',1997],
+['m','المخطوطات والقرويين|Manuscrits et Al Quaraouiyine|Manuscripts and al-Qarawiyyin','تحفظ خزانة القرويين مخطوطات تاريخية.|La bibliothèque Al Quaraouiyine conserve des manuscrits anciens.|The al-Qarawiyyin library preserves historic manuscripts.','University_of_al-Qarawiyyin'],
+['i','كناوة|Gnaoua|Gnawa music','موسيقى وطقوس وأناشيد روحية.|Musique, rituels et chants spirituels.|Music, ritual and spiritual song.','Gnawa',2019],
+['i','أحيدوس|Ahidous|Ahidous dance','رقصة وغناء جماعي أمازيغي.|Danse et chant collectifs amazighs.|Collective Amazigh dance and song.','Ahidous'],
+['i','الكسكس|Couscous|Couscous','طبق المشاركة، مسجل كملف مغاربي مشترك.|Plat du partage, inscrit par plusieurs pays du Maghreb.|A dish of sharing, listed jointly by Maghreb countries.','Couscous',2020],
+['i','القفطان المغربي|Caftan marocain|Moroccan caftan','لباس تقليدي تتوارث صنعته الأيدي.|Habit traditionnel au savoir-faire transmis.|Traditional dress with inherited craftsmanship.','Kaftan',2025],
+['i','الزليج والحرف|Zellige et artisanat|Zellige and crafts','فسيفساء وخزف يصنعها الحرفيون يدويا.|Mosaïque et poterie façonnées à la main.|Mosaic tilework and pottery made by hand.','Zellij'],
+['i','الحلقة والحكاية|La halqa et les contes|Storytelling circles','حكاية شفهية في ساحة جامع الفنا.|Récits oraux sur la place Jemaa el-Fna.|Oral storytelling on Jemaa el-Fnaa square.','Jemaa_el-Fnaa',2008],
+['i','المواسم والاحتفالات|Moussems et fêtes|Moussems and festivals','تجمعات محلية تجمع التجارة والاحتفال.|Rassemblements locaux mêlant commerce et fête.|Local gatherings mixing trade and celebration.','Moussem'],
+['i','التبوريدة|Tbourida|Tbourida','فن الفروسية التقليدية الجماعية.|Art équestre traditionnel collectif.|Traditional collective equestrian art.','Fantasia_(performance)',2021]];
+// month, day, name, explanation, importance, photo
+const events=[
+[1,14,'رأس السنة الأمازيغية|Nouvel An amazigh|Amazigh New Year','احتفال بإيض يناير.|Célébration d’Id Yennayer.|Celebration of Yennayer.','عطلة رسمية تعزز المكون الأمازيغي.|Jour férié valorisant l’identité amazighe.|An official holiday honouring Amazigh identity.','Yennayer'],
+[4,18,'اليوم العالمي للمعالم والمواقع|Journée des monuments et sites|Monuments and Sites Day','مناسبة للتعريف بالمعالم.|Découvrir les monuments.|A day to discover monuments.','يذكر بضرورة الصيانة.|Rappelle le devoir de conservation.|A reminder to conserve.','Kasbah_of_the_Udayas'],
+[4,23,'اليوم العالمي للكتاب وحقوق المؤلف|Journée du livre et du droit d’auteur|World Book and Copyright Day','احتفاء بالقراءة.|La lecture à l’honneur.|Celebrating reading.','يحمي المعرفة والمبدعين.|Protège savoirs et créateurs.|Protects knowledge and creators.','Arabic_calligraphy'],
+[5,14,'اليوم الوطني للمسرح|Journée nationale du théâtre|National Theatre Day','تكريم المسرح المغربي.|Hommage au théâtre marocain.|Honouring Moroccan theatre.','فضاء للذاكرة والتعبير.|Lieu de mémoire et d’expression.|A space for memory and expression.','Theatre'],
+[10,17,'اليوم الدولي للتراث اللامادي|Journée du patrimoine immatériel|Intangible Heritage Day','الاحتفاء بالتقاليد الحية.|Les traditions vivantes.|Living traditions.','يشجع نقل المعارف.|Encourage la transmission.|Encourages transmission.','Gnawa'],
+[11,15,'اليوم الوطني للإعلام|Journée nationale de l’information|National Media Day','مناسبة حول دور الإعلام.|Le rôle des médias.|The role of the media.','الإعلام يوثق التراث وينشره.|Les médias documentent le patrimoine.|Media document and share heritage.','Rabat'],
+[12,18,'اليوم العالمي للغة العربية|Journée de la langue arabe|World Arabic Language Day','احتفاء باللغة العربية.|Célébration de l’arabe.|Celebrating Arabic.','وعاء للعلم والأدب.|Langue de savoir et de littérature.|A vessel of science and literature.','Arabic']];
+// region, place, article, lat, lng, description
+const places=[
+['الرباط سلا القنيطرة|Rabat-Salé-Kénitra','صومعة حسان|Tour Hassan|Hassan Tower','Hassan_Tower',34.024,-6.823,0],
+['الرباط سلا القنيطرة|Rabat-Salé-Kénitra','قصبة الأوداية|Kasbah des Oudayas|Oudayas Kasbah','Kasbah_of_the_Udayas',34.031,-6.836,'قصبة تعود للعهد الموحدي تطل على أبي رقراق.|Kasbah d’époque almohade dominant le Bouregreg.|Almohad-era kasbah above the Bouregreg river.'],
+['فاس مكناس|Fès-Meknès','فاس البالي|Médina de Fès|Fez Medina','Fes_el_Bali',34.064,-4.977,1],
+['فاس مكناس|Fès-Meknès','باب منصور، مكناس|Bab Mansour, Meknès|Bab Mansur, Meknes','Bab_Mansur',33.893,-5.566,'باب ضخم أنجز سنة 1732؛ مكناس عاصمة المولى إسماعيل.|Porte achevée en 1732 ; Meknès fut la capitale de Moulay Ismaïl.|Gate completed in 1732; Meknes was Moulay Ismail’s capital.'],
+['مراكش آسفي|Marrakech-Safi','جامع الفنا|Jemaa el-Fna|Jemaa el-Fnaa','Jemaa_el-Fnaa',31.626,-7.989,10],
+['مراكش آسفي|Marrakech-Safi','الكتبية|La Koutoubia|Koutoubia Mosque','Kutubiyya_Mosque',31.624,-7.993,'مسجد موحدي من القرن 12.|Mosquée almohade du XIIe siècle.|12th-century Almohad mosque.'],
+['مراكش آسفي|Marrakech-Safi','الصويرة|Essaouira|Essaouira','Essaouira',31.513,-9.770,'مدينة محصنة من القرن 18، ضمن التراث العالمي.|Ville fortifiée du XVIIIe siècle, patrimoine mondial.|18th-century fortified town, World Heritage.'],
+['طنجة تطوان الحسيمة|Tanger-Tétouan-Al Hoceïma','شفشاون|Chefchaouen|Chefchaouen','Chefchaouen',35.169,-5.264,'تأسست سنة 1471 وتشتهر بأزقتها الزرقاء.|Fondée en 1471, célèbre pour ses ruelles bleues.|Founded in 1471, famous for its blue lanes.'],
+['درعة تافيلالت|Drâa-Tafilalet','آيت بن حدو|Aït Ben Haddou|Ait Ben Haddou','Aït_Benhaddou',31.047,-7.132,2]];
+const kinds=['صور تاريخية|Photos anciennes|Historical photos','حرف|Artisanat|Crafts','حكايات|Récits oraux|Oral stories','أغان|Chansons|Songs','وثائق|Documents|Documents','وصفات|Recettes|Recipes'];
+const samples=['بطاقة صورة لأسوار المدينة|Fiche : photo des remparts|Card: photo of city walls','توثيق صنع الزليج|La fabrication du zellige|Making zellige','حكاية من الجدة|Un conte de grand-mère|A grandmother’s tale','أغنية حصاد|Chant de moisson|Harvest song','عقد مخطوط|Acte manuscrit|Handwritten deed','وصفة الحريرة|Recette de la harira|Harira recipe'].map((t,i)=>({id:i,k:i,t,d:'نموذج توضيحي وليس وثيقة حقيقية.|Exemple fictif, pas un document réel.|Illustrative sample, not a real record.',p:'المغرب|Maroc|Morocco'}));
+const tech=[['الذكاء الاصطناعي|Intelligence artificielle|Artificial intelligence','تصنيف الصور وتنظيم المعلومات.|Classer les photos et l’information.|Classify photos and organise information.'],['النمذجة والمسح 3D|Modélisation et scan 3D|3D modelling and scanning','إعادة بناء المعالم رقميا.|Recréer les monuments.|Digitally recreate monuments.'],['قواعد البيانات|Bases de données|Databases','تخزين الوثائق والصور.|Stocker documents et images.|Store documents and images.'],['نظم المعلومات الجغرافية|SIG|GIS','رسم خرائط المواقع وتوثيقها.|Cartographier les sites.|Map and document sites.'],['التعرف الضوئي OCR|Reconnaissance de texte OCR|OCR','تحويل الوثائق الممسوحة إلى نص قابل للبحث.|Rendre les scans interrogeables.|Turn scans into searchable text.'],['الأمن السيبراني|Cybersécurité|Cybersecurity','حماية الأرشيف من الضياع والتعديل.|Protéger contre perte et altération.|Protect against loss and tampering.']];
+const projects=['تطبيق لاكتشاف المواقع|Appli de découverte des sites|App to discover sites','أرشيف متعدد اللغات|Archive multilingue|Multilingual archive','ذكاء اصطناعي للتعرف على المعالم|IA de reconnaissance des monuments|AI monument recognition','متحف افتراضي 3D|Musée virtuel 3D|3D virtual museum','قاعدة للحرف والروايات|Base des métiers et récits|Crafts and oral history database','منصة تعليمية|Plateforme éducative|Education platform'];
+const risks=[['تدهور المعالم|Dégradation des monuments|Monument decay','مسح 3D دوري ومتابعة الترميم.|Scans 3D réguliers et suivi.|Regular 3D scans and monitoring.'],['ضياع المعارف بين الأجيال|Perte des savoirs|Knowledge lost between generations','تسجيل الحرفيين وورشات للشباب.|Entretiens et ateliers.|Record artisans and run workshops.'],['ضعف التوثيق الرقمي|Manque de numérisation|Little digital documentation','معايير موحدة وOCR.|Normes communes et OCR.|Shared standards and OCR.'],['قلة وعي الشباب|Faible sensibilisation|Low youth awareness','ألعاب ومسارات في المدارس.|Jeux et parcours scolaires.|School games and trails.'],['الاستعمال غير المرخص|Usage non autorisé|Unauthorised use','تراخيص واضحة وعلامة مائية.|Licences claires et filigranes.|Clear licences and watermarks.'],['خطر فقدان البيانات|Risque de perte|Data loss','نسخ 3-2-1 وبصمات تحقق.|Sauvegardes 3-2-1 et empreintes.|3-2-1 backups and checksums.']];
+const more={
+ "Hassan_Tower": "ارتفاعها نحو 44 مترا، وتوقف بناؤها بعد وفاة يعقوب المنصور سنة 1199.|Haute d’environ 44 m, sa construction s’arrêta à la mort de Yacoub al-Mansour en 1199.|About 44 m tall; work stopped after Yaqub al-Mansur died in 1199.",
+ "Fes_el_Bali": "أزقتها الضيقة وأسواقها ومدارسها ما زالت مأهولة ونشيطة.|Ses ruelles, souks et médersas restent habités et actifs.|Its lanes, souks and madrasas are still lived in and busy.",
+ "Aït_Benhaddou": "مجموعة من البيوت والأبراج الطينية داخل سور، على طريق القوافل القديم.|Maisons et tours en terre dans une enceinte, sur l’ancienne route caravanière.|Earthen houses and towers inside walls, on an old caravan route.",
+ "Volubilis": "تشتهر بفسيفسائها وقوس كاراكالا.|Réputée pour ses mosaïques et l’arc de Caracalla.|Known for its mosaics and the Arch of Caracalla.",
+ "Gnawa": "يقود المعلم الليلة بالكمبري وترافقه القراقب.|Le maâlem mène la lila au guembri, avec les qraqeb.|A maalem leads the night ceremony with the guembri and qraqeb.",
+ "Fantasia_(performance)": "تنطلق السربة جماعة وتطلق البارود في لحظة واحدة.|La troupe charge puis tire à l’unisson.|The troop charges and fires its rifles in unison.",
+ "Zellij": "تقطع القطع يدويا ثم تركب في أشكال هندسية.|Les pièces sont taillées à la main puis assemblées en motifs.|Pieces are hand-cut and assembled into geometric patterns."
+};
+
+function Photo({w}){const local='./photos/'+encodeURIComponent(w)+'.jpg',[src,set]=S(null);E(()=>{set(null);remote()},[w]);
+const remote=()=>{cache[w]=cache[w]||fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(w)).then(r=>r.json()).catch(()=>({}));cache[w].then(j=>{const t=j.thumbnail&&j.thumbnail.source;if(!t)return set(null);const big=t.replace(/\/\d+px-/,'/960px-'),i=new Image();i.onload=()=>set(big);i.onerror=()=>set(t);i.src=big})};
+return src?h('img',{className:'ph',src,alt:w.replace(/_/g,' '),loading:'lazy',onError:()=>src===local?remote():set(null)}):h('div',{className:'ph'})}
+const Sec=(id,title,...c)=>h('section',{id},h('h2',null,T(title)),...c);
+const Grid=c=>h('div',{className:'grid'},c);
+const Box=(a,b,extra)=>h('div',{className:'box',key:a},h('h3',null,T(a)),h('p',null,T(b)),extra);
+const chip=(label,on,fn)=>h('button',{type:'button',key:label,className:on?'on':'',onClick:fn},T(label));
+
+
+function Explore({type,setType}){const[q,sq]=S(''),[open,so]=S(null);
+const list=items.filter(x=>(type==='a'||x[0]===type)&&(x[1]+x[2]).toLowerCase().includes(q.toLowerCase()));
+return Sec('explore','استكشف التراث|Explorer le patrimoine|Explore heritage',
+h('div',{className:'bar'},h('input',{value:q,onChange:e=>sq(e.target.value),placeholder:T('ابحث…|Rechercher…|Search…'),'aria-label':'search'}),[['a','الكل|Tout|All'],['m','مادي|Matériel|Material'],['i','لامادي|Immatériel|Intangible']].map(([k,l])=>chip(l,type===k,()=>setType(k)))),
+list.length?Grid(list.map(x=>h('article',{className:'card',key:x[3]},h(Photo,{w:x[3]}),h('div',{className:'b'},h('h3',null,T(x[1])),h('p',null,T(x[2])),
+h('button',{onClick:()=>so(open===x[3]?null:x[3])},T(open===x[3]?'إخفاء|Masquer|Hide':'المزيد|En savoir plus|More')),
+open===x[3]&&h('p',null,more[x[3]]&&h('span',{style:{display:'block'}},T(more[x[3]])),h('span',{className:'tag'},x[4]?'UNESCO '+x[4]:T('محتوى تعليمي عام|Contenu éducatif général|General educational content')),h('br'),h('small',null,h('a',{href:'https://en.wikipedia.org/wiki/'+x[3],target:'_blank',rel:'noreferrer'},'Wikipedia (EN)')))))))
+:h('p',null,T('لا توجد نتائج. جرّب كلمة أخرى.|Aucun résultat. Essayez un autre mot.|No results. Try another word.')))}
+
+
+function nextEvent(){const n=new Date();n.setHours(0,0,0,0);return events.map(e=>{let d=new Date(n.getFullYear(),e[0]-1,e[1]);if(d<n)d.setFullYear(n.getFullYear()+1);return[d,e]}).sort((a,b)=>a[0]-b[0])[0]}
+const dateText=(m,d)=>new Intl.DateTimeFormat(['ar-MA','fr-FR','en-GB'][L],{day:'numeric',month:'long'}).format(new Date(2027,m-1,d));
+function Calendar(){const[m,sm]=S(0);return Sec('calendar','التقويم الثقافي|Calendrier culturel|Cultural calendar',
+h('div',{className:'bar'},chip('الكل|Tout|All',!m,()=>sm(0)),[...new Set(events.map(e=>e[0]))].map(x=>h('button',{key:x,className:m===x?'on':'',onClick:()=>sm(x)},new Intl.DateTimeFormat(['ar-MA','fr','en'][L],{month:'long'}).format(new Date(2027,x-1,1))))),
+Grid(events.filter(e=>!m||e[0]===m).map(e=>h('article',{className:'card',key:e[2]},h(Photo,{w:e[5]}),h('div',{className:'b'},h('span',{className:'tag'},dateText(e[0],e[1])),h('h3',{lang:'ar'},e[2].split('|')[0]),L>0&&h('b',null,T(e[2])),h('p',null,T(e[3])),h('p',null,h('b',null,T('الأهمية: |Importance : |Why it matters: ')),T(e[4])))))))}
+
+
+function MapView(){const ref=R(),map=R(),[s,ss]=S(0),p=places[s];
+E(()=>{const M=window.L;map.current=M.map(ref.current,{scrollWheelZoom:false}).setView([32.4,-6.8],6);
+M.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'Imagery © Esri'}).addTo(map.current);
+places.forEach((x,i)=>M.circleMarker([x[3],x[4]],{radius:9,color:'#fff',fillColor:'#c9a24b',fillOpacity:1}).addTo(map.current).on('click',()=>ss(i)));return()=>map.current.remove()},[]);
+const desc=typeof p[5]==='number'?items[p[5]][2]:p[5];
+return Sec('map','خريطة التراث|Carte du patrimoine|Heritage map',h('div',{className:'bar'},places.map((x,i)=>chip(x[1],s===i,()=>{ss(i);map.current&&map.current.flyTo([x[3],x[4]],9)}))),
+Grid([h('div',{key:'m',id:'map',ref}),h('article',{key:'i',className:'card'},h(Photo,{w:p[2]}),h('div',{className:'b'},h('h3',null,T(p[1])),h('span',{className:'tag'},T(p[0])),h('p',null,T(desc))))]))}
+
+
+function Archive(){const[mine,sm]=S(()=>load('turath-subs',[])),[k,sk]=S(-1),[q,sq]=S(''),blank={t:'',d:'',p:'',k:0,img:'',ok:false},[f,sf]=S(blank),[msg,say]=S(''),[busy,sb]=S(false);
+const list=[...mine,...samples].filter(x=>(k<0||x.k===k)&&(T(x.t)+T(x.d)+T(x.p)).toLowerCase().includes(q.toLowerCase()));
+const up=key=>e=>sf({...f,[key]:key==='ok'?e.target.checked:e.target.value});
+const photo=e=>{const file=e.target.files[0];if(!file)return;sb(true);const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{const c=document.createElement('canvas'),r=Math.min(1,600/im.width);c.width=im.width*r;c.height=im.height*r;c.getContext('2d').drawImage(im,0,0,c.width,c.height);sf(o=>({...o,img:c.toDataURL('image/jpeg',.75)}));sb(false);URL.revokeObjectURL(u)};im.onerror=()=>{sb(false);say('ملف الصورة غير صالح|Image invalide|Invalid image')};im.src=u};
+const send=e=>{e.preventDefault();if(f.t.trim().length<3||f.d.trim().length<10||!f.p.trim()||!f.ok)return say('أكمل الحقول: العنوان 3 أحرف، الوصف 10، المكان والموافقة.|Complétez : titre 3 caractères, description 10, lieu et consentement.|Complete: title 3+ characters, description 10+, location and consent.');
+const next=[{...f,k:+f.k,id:Date.now(),mine:true},...mine];if(!save('turath-subs',next))return say('تعذر الحفظ، المساحة ممتلئة أو غير متاحة.|Enregistrement impossible.|Could not save: storage is full or unavailable.');sm(next);sf(blank);e.target.reset();say('حُفظت في هذا المتصفح فقط.|Enregistré dans ce navigateur uniquement.|Saved in this browser only.')};
+const inp=(key,l,tag='input')=>h(tag,{value:f[key],onChange:up(key),placeholder:T(l),'aria-label':T(l)});
+return Sec('archive','الأرشيف الرقمي|Archive numérique|Digital archive',
+h('div',{className:'bar'},h('input',{value:q,onChange:e=>sq(e.target.value),placeholder:T('ابحث…|Rechercher…|Search…')}),chip('الكل|Tout|All',k<0,()=>sk(-1)),kinds.map((l,i)=>chip(l,k===i,()=>sk(i)))),
+list.length?Grid(list.map(x=>h('div',{className:'box',key:x.id},x.img&&h('img',{className:'ph',src:x.img,alt:''}),h('span',{className:'tag'},T(kinds[x.k])),h('h3',null,x.mine?x.t:T(x.t)),h('p',null,x.mine?x.d:T(x.d)),h('small',null,x.mine?x.p:T(x.p)),x.mine&&h('div',null,h('button',{onClick:()=>{const n=mine.filter(y=>y.id!==x.id);sm(n);save('turath-subs',n)}},T('حذف|Supprimer|Delete')))))):h('p',null,T('لا توجد مواد بعد. أضف أول مساهمة.|Rien ici. Ajoutez la première contribution.|Nothing here yet. Add the first contribution.')),
+h('form',{onSubmit:send},h('h3',null,T('شارك تراثا (تجريبي)|Contribuer (démo)|Contribute (demo)')),inp('t','العنوان|Titre|Title'),inp('d','الوصف|Description|Description','textarea'),inp('p','المكان|Lieu|Location'),
+h('select',{value:f.k,onChange:up('k')},kinds.map((l,i)=>h('option',{key:i,value:i},T(l)))),h('input',{type:'file',accept:'image/*',onChange:photo}),
+h('label',null,h('input',{type:'checkbox',checked:f.ok,onChange:up('ok'),style:{width:'auto',marginInlineEnd:8}}),T('أملك حق مشاركة هذا المحتوى|J’ai le droit de partager ce contenu|I have the right to share this content')),
+h('button',{disabled:busy},T(busy?'جارٍ التحميل…|Chargement…|Loading…':'احفظ المساهمة|Enregistrer|Save contribution')),msg&&h('p',{role:'status',className:'err'},T(msg)),
+h('small',null,T('الأرشيف العمومي الحقيقي يتطلب المراجعة والموافقة والتخزين الآمن والتحقق من حقوق المؤلف.|Une vraie archive exige modération, consentement, stockage sécurisé et vérification des droits.|A real public archive needs moderation, consent, secure storage and copyright checks.'))))}
+
+
+function Demos(){const[text,st]=S(''),[doc,sd]=S('وثيقة تراثية 1'),[base,sb]=S(''),[hash,sh]=S('');
+E(()=>{if(!crypto.subtle)return;crypto.subtle.digest('SHA-256',new TextEncoder().encode(doc)).then(b=>sh([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,32)))},[doc]);
+const rules=[[1,/زليج|فخار|zellig|pottery|poterie/i],[3,/أغني|موسيقى|song|chant|music/i],[5,/وصفة|طبخ|recipe|recette/i],[2,/حكاية|conte|story|tale/i],[4,/وثيقة|مخطوط|document|manuscri/i],[0,/صورة|photo/i]],hit=rules.find(r=>r[1].test(text));
+return Grid([Box('تصنيف تلقائي (محاكاة بالكلمات المفتاحية)|Classement (simulation par mots-clés)|Auto-classify (keyword simulation)','اكتب وصفا، مثلا: وصفة، زليج، أغنية.|Décrivez : recette, zellige, chant.|Describe an item: recipe, zellige, song.',h('div',{key:'a'},h('input',{value:text,onChange:e=>st(e.target.value),'aria-label':'classify'}),h('p',null,text&&T(hit?kinds[hit[0]]:'غير مصنف|Non classé|Unclassified')))),
+Box('سلامة الملف (SHA-256 حقيقي)|Intégrité (vrai SHA-256)|File integrity (real SHA-256)','احفظ البصمة ثم غيّر النص.|Fixez l’empreinte puis modifiez le texte.|Lock the fingerprint, then edit the text.',h('div',{key:'b'},h('input',{value:doc,onChange:e=>sd(e.target.value),'aria-label':'document'}),h('code',{dir:'ltr',style:{wordBreak:'break-all',display:'block'}},hash),h('button',{onClick:()=>sb(hash)},T('حفظ البصمة|Fixer|Lock')),base&&h('p',null,T(base===hash?'✓ لم يتغير|✓ Intact|✓ Unchanged':'⚠ تم التعديل|⚠ Modifié|⚠ Modified'))))])}
+
+
+const shots=['Chefchaouen','Jemaa_el-Fnaa','Hassan_Tower','Essaouira','Volubilis','Aït_Benhaddou','Bab_Mansur','Zellij'];
+function Gallery(){const[o,so]=S(null);E(()=>{const k=e=>e.key==='Escape'&&so(null);addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[]);
+return Sec('gallery','المغرب بالصور|Le Maroc en images|Morocco in pictures',h('div',{className:'gallery'},shots.map(w=>h('button',{key:w,onClick:()=>so(w)},h(Photo,{w}),h('span',null,w.replace(/_/g,' '))))),
+o&&h('div',{className:'light',role:'dialog',onClick:()=>so(null)},h(Photo,{w:o}),h('button',{autoFocus:true},T('إغلاق|Fermer|Close'))))}
+function Minaret(){const[a,sa]=S(35);const tier=(w,ht,y,k)=>[0,90,180,270].map(r=>h('i',{key:k+r,className:'face',style:{width:w,height:ht,marginLeft:-w/2,top:y,transform:`rotateY(${r}deg) translateZ(${w/2}px)`}}));
+return h('div',{className:'box'},h('h3',null,T('نموذج ثلاثي الأبعاد|Modèle 3D|3D model')),h('div',{className:'stage',dir:'ltr'},h('div',{className:'tower',style:{transform:`rotateX(-12deg) rotateY(${a}deg)`}},tier(90,190,70,'a'),tier(46,55,15,'b'))),
+h('input',{type:'range',min:-180,max:180,value:a,onChange:e=>sa(+e.target.value),'aria-label':'rotate'}),h('small',null,T('شكل توضيحي لصومعة موحدية، وليس مسحا حقيقيا.|Forme illustrative d’un minaret, pas un scan réel.|Illustrative minaret shape, not a real scan.')))}
+
+function App(){const[lang,sl]=S(()=>load('turath-lang',0)),[type,setType]=S('a');setL(lang);
+E(()=>{document.documentElement.lang=['ar','fr','en'][lang];document.documentElement.dir=lang?'ltr':'rtl';save('turath-lang',lang)},[lang]);
+const nx=nextEvent()[1];
+return h(React.Fragment,null,h('nav',null,[['home','الرئيسية|Accueil|Home'],['explore','التراث|Patrimoine|Heritage'],['calendar','التقويم|Calendrier|Calendar'],['map','الخريطة|Carte|Map'],['archive','الأرشيف|Archive|Archive'],['tech','التكنولوجيا|Technologie|Technology'],['project','مشروعنا|Projet|Project'],['challenges','التحديات|Défis|Challenges'],['about','حول|À propos|About']].map(([i,l])=>h('a',{key:i,href:'#'+i},T(l))),h('span',null,['ع','FR','EN'].map((l,i)=>h('button',{key:l,className:lang===i?'on':'',onClick:()=>sl(i)},l)))),
+h('header',{id:'home'},h(Photo,{w:'Aït_Benhaddou'}),h('div',{className:'in'},h('h1',null,T('تراث المغرب|Patrimoine du Maroc|Moroccan Heritage')),h('h3',null,T('اكتشف تاريخنا، ثقافتنا، وهويتنا.|Découvrez notre histoire, notre culture et notre identité.|Discover our history, culture and identity.')),h('p',null,T('اكتشف تراث المغرب، واحفظ ذاكرته للأجيال القادمة. ما لا نوثقه اليوم قد لا يصل إلى أبنائنا.|Préservez cette mémoire : ce qui n’est pas documenté peut disparaître.|Preserve this memory for future generations: what we do not record may not reach them.')),h('a',{className:'btn on',href:'#explore'},T('اكتشف التراث|Découvrir|Discover heritage')),h('a',{className:'btn',href:'#map'},T('استكشف الخريطة|Voir la carte|Explore the map')))),
+h('main',null,Sec('featured','أبرز الفئات والمناسبات|À la une|Featured',Grid([['m','التراث المادي|Patrimoine matériel|Material heritage','مدن ومعالم وقصبات.|Médinas, monuments, kasbahs.|Medinas, monuments, kasbahs.'],['i','التراث اللامادي|Patrimoine immatériel|Intangible heritage','موسيقى ومطبخ وحرف.|Musique, cuisine, artisanat.|Music, cuisine, crafts.']].map(([k,a,b])=>Box(a,b,h('a',{className:'btn',href:'#explore',onClick:()=>setType(k)},T('تصفح|Parcourir|Browse')))).concat(Box('المناسبة القادمة|Prochain événement|Next event',nx[2],h('a',{className:'btn',href:'#calendar'},dateText(nx[0],nx[1])))))),
+h(Gallery),h(Explore,{type,setType}),h(Calendar),h(MapView),h(Archive),
+Sec('tech','كيف تساهم التكنولوجيا في حماية التراث؟|La technologie au service du patrimoine|How technology protects heritage',Grid(tech.map(x=>Box(...x))),h('br'),h(Demos),h('br'),h(Minaret)),
+Sec('project','ماذا يمكننا أن نفعل كطلبة ومهندسين؟|Que pouvons-nous faire ?|What can we do as engineering students?',Grid(projects.map(p=>h('div',{className:'box',key:p},h('h3',null,T(p))))),h('blockquote',null,T('منصة رقمية وطنية تجمع التراث المغربي المادي واللامادي في مكان واحد.|Une plateforme nationale réunissant tout le patrimoine marocain.|A national digital platform uniting Moroccan heritage in one place.')),h('br'),Grid([Box('الأهداف|Objectifs|Objectives','التوثيق والحماية والتعريف والإتاحة للجميع.|Documenter, protéger, promouvoir, rendre accessible.|Document, protect, promote and open access.'),Box('الفوائد المنتظرة|Bénéfices|Expected benefits','مرجع للمدارس والباحثين ودعم للحرفيين والسياحة.|Ressource pour écoles et chercheurs, soutien aux artisans.|A resource for schools and researchers, support for artisans.'),Box('التقنيات|Technologies|Technologies','React · Node.js · PostgreSQL/PostGIS · S3 · OCR · AI')])),
+Sec('challenges','التحديات والحلول|Défis et solutions|Challenges and solutions',Grid(risks.map(x=>Box(...x)))),
+Sec('about','حول المشروع|À propos|About the project',h('p',null,T('مشروع طلابي تعليمي يبين العلاقة بين التراث المغربي وهندسة الحاسوب: التكنولوجيا تساعد على التوثيق والحماية والتعريف وإتاحة التراث للأجيال القادمة.|Projet étudiant montrant comment l’informatique aide à documenter, protéger et transmettre le patrimoine.|An educational student project showing how computer engineering can document, protect, promote and pass on heritage.')),h('blockquote',null,T('التكنولوجيا تستطيع أن تحفظ ذاكرة الماضي، لكنها لا تستطيع أن تعوض الإنسان الذي يحمل هذا التراث ويمارسه.|La technologie peut préserver la mémoire du passé, mais ne remplace pas ceux qui portent et pratiquent ce patrimoine.|Technology can preserve the memory of the past, but cannot replace the people who carry and practise it.')))),
+h('footer',null,T('نموذج طلابي. الصور من ويكيبيديا/ويكيميديا كومنز، والمعلومات للتعليم ويجب التحقق منها من اليونسكو ووزارة الثقافة.|Prototype étudiant. Images : Wikipédia / Wikimedia Commons. Vérifier les informations auprès de l’UNESCO et du ministère de la Culture.|Student prototype. Images: Wikipedia / Wikimedia Commons. Verify facts with UNESCO and the Ministry of Culture.')))}
+
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script></body></html>
