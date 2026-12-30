@@ -85,9 +85,13 @@ const more={
  "Zellij": "تقطع القطع يدويا ثم تركب في أشكال هندسية.|Les pièces sont taillées à la main puis assemblées en motifs.|Pieces are hand-cut and assembled into geometric patterns."
 };
 
-function Photo({w}){const local='./photos/'+encodeURIComponent(w)+'.jpg',[src,set]=S(null);E(()=>{set(null);remote()},[w]);
-const remote=()=>{cache[w]=cache[w]||fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(w)).then(r=>r.json()).catch(()=>({}));cache[w].then(j=>{const t=j.thumbnail&&j.thumbnail.source;if(!t)return set(null);const big=t.replace(/\/\d+px-/,'/960px-'),i=new Image();i.onload=()=>set(big);i.onerror=()=>set(t);i.src=big})};
-return src?h('img',{className:'ph',src,alt:w.replace(/_/g,' '),loading:'lazy',onError:()=>src===local?remote():set(null)}):h('div',{className:'ph'})}
+const NAMES=['Ahidous','Arabic','Arabic_calligraphy','Aït_Benhaddou','Bab_Mansur','Chefchaouen','Couscous','Essaouira','Fantasia_(performance)','Fes_el_Bali','Gnawa','Hassan_Tower','Jemaa_el-Fnaa','Kaftan','Kasbah_of_the_Udayas','Kutubiyya_Mosque','Moussem','Rabat','Theatre','University_of_al-Qarawiyyin','Volubilis','Yennayer','Zellij'];
+let pics;
+function getPics(){return pics=pics||fetch('https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=960&pilimit=50&titles='+encodeURIComponent(NAMES.join('|')))
+.then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{const q=j.query,by={},out={};Object.values(q.pages).forEach(x=>by[x.title]=x.thumbnail&&x.thumbnail.source);
+NAMES.forEach(n=>{let t=n;[q.normalized,q.redirects].forEach(l=>{const m=(l||[]).find(x=>x.from===t);if(m)t=m.to});out[n]=by[t]});return out})}
+function Photo({w}){const[p,set]=S({});E(()=>{let on=true;set({});getPics().then(o=>on&&set(o[w]?{src:o[w]}:{note:'No photo'})).catch(e=>on&&set({note:'Photo error: '+e.message}));return()=>{on=false}},[w]);
+return p.src?h('img',{className:'ph',src:p.src,alt:w.replace(/_/g,' '),onError:()=>set({note:'Image blocked'})}):h('div',{className:'ph',style:{color:'#fff',padding:8}},p.note||'…')}
 const Sec=(id,title,...c)=>h('section',{id},h('h2',null,T(title)),...c);
 const Grid=c=>h('div',{className:'grid'},c);
 const Box=(a,b,extra)=>h('div',{className:'box',key:a},h('h3',null,T(a)),h('p',null,T(b)),extra);
